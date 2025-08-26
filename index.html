@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vertical Navbar</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      height: 100vh;
+      background-color: rgb(213, 222, 222);
+    }
+
+    .sidebar {
+      width: 200px;
+      background: #333;
+      display: flex;
+      flex-direction: column;
+      padding-top: 20px;
+    }
+    .sidebar a {
+      color: white;
+      padding: 12px 20px;
+      text-decoration: none;
+      font-size: 18px;
+    }
+    .sidebar a:hover {
+      background: #575757;
+    }
+
+
+    .content {
+      flex: 1;
+      display: none;
+      font-size: 28px;
+      font-weight: bold;
+      color: #333;
+      justify-content: center;
+      align-items: center;
+      display: none;
+    }
+
+    .content:target {
+      display: flex;
+    }
+
+    body:not(:has(:target)) #inbox {
+      display: flex;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar Navbar -->
+  <div class="sidebar">
+    <a href="#inbox">Inbox</a>
+    <a href="#outbox">Outbox</a>
+    <a href="#drafts">Drafts</a>
+    <a href="#spam">Spam</a>
+  </div>
+
+  <!-- Content Area -->
+  <div id="inbox" class="content">Emails in Inbox</div>
+  <div id="outbox" class="content">Emails in Outbox</div>
+  <div id="drafts" class="content">Draft Emails</div>
+  <div id="spam" class="content"> Spam Emails</div>
+
+</body>
+</html>
